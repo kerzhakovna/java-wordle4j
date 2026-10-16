@@ -1,5 +1,8 @@
 package ru.yandex.practicum;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /*
 в этом классе хранится словарь и состояние игры
     текущий шаг
@@ -14,10 +17,27 @@ package ru.yandex.practicum;
  */
 public class WordleGame {
 
+    private final WordleDictionary dictionary;
+
+    private final Map<String, Integer> hints = new LinkedHashMap<>();
+
+    private final Logger logger;
+
     private String answer;
 
     private int steps;
 
-    private WordleDictionary dictionary;
+    public WordleGame(WordleDictionary dictionary, Logger logger) {
+        this.dictionary = dictionary;
+        this.logger = logger;
+    }
 
+
+    public String getAnswer() {
+        return answer;
+    }
+
+    public int getSteps() {
+        return steps;
+    }
 }

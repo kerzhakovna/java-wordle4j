@@ -1,6 +1,7 @@
 package ru.yandex.practicum;
 
 import java.util.List;
+import java.util.Random;
 
 /*
 этот класс содержит в себе список слов List<String>
@@ -10,5 +11,18 @@ import java.util.List;
 public class WordleDictionary {
 
     private List<String> words;
+    private final Logger logger;
+    private final Random random;
+
+    public WordleDictionary(List<String> words, Logger logger) {
+        this.logger = logger;
+        this.words = words;
+        random = new Random();
+    }
+
+    public String getRandomWorld() {
+        int randomIndex = random.nextInt();
+        return words.get(randomIndex);
+    }
 
 }
