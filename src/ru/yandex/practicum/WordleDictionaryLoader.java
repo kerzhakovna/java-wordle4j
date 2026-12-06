@@ -1,8 +1,11 @@
 package ru.yandex.practicum;
 
+import ru.yandex.practicum.exceptions.FileReadingException;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,33 +17,25 @@ import java.util.List;
  */
 public class WordleDictionaryLoader {
 
-    private final Logger logger;
+    private final PrintWriter log;
 
-    public WordleDictionaryLoader(Logger logger) {
-        this.logger = logger;
+    public WordleDictionaryLoader(PrintWriter log) {
+        this.log = log;
     }
 
     public WordleDictionary readFile(String path) {
-        try(BufferedReader reader = new BufferedReader(new FileReader(path, StandardCharsets.UTF_8))) {
-            List<String> words = readFile(reader);
-
-            logger.print("Успешное чтение файла по пути: %s".formatted(path));
-            return new WordleDictionary(words, logger);
-        } catch (IOException e) {
-            logger.print("Ошибка чтения файла по пути: %s".formatted(path));
-            return null;
-        }
-    }
-
-    private List<String> readFile(BufferedReader reader) throws IOException {
         List<String> words = new ArrayList<>();
-        while (reader.ready()) {
-            String word = reader.readLine()
-                    .toLowerCase()
-                    .replace('ё', 'е');
-            words.add(word);
+        try (BufferedReader reader = new BufferedReader(new FileReader(path, StandardCharsets.UTF_8))) {
+            String word;
+            while ((word = reader.readLine()) != null) {
+                words.add(word);
+            }
+        } catch (IOException e) {
+            throw new FileReadingException("Не удалось прочитать словарь: " + path, e);
         }
-        return words;
-    }
 
+        WordleDictionary dictionary = new WordleDictionary(words, log);
+        log.printf("Словарь загружен из %s%n", path);
+        return dictionary;
+    }
 }
